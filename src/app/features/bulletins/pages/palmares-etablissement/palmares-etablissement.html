@@ -1,0 +1,154 @@
+<div class="page">
+  <div class="page-header no-print">
+    <div>
+      <span class="breadcrumb">Résultats / Palmarès établissement</span>
+      <h2>Palmarès établissement</h2>
+      <p>Classement global des meilleurs élèves de l’établissement.</p>
+    </div>
+
+    <button class="btn-secondary" *ngIf="hasResult()" (click)="imprimer()">
+      <i class="bi bi-printer"></i>
+      Imprimer / PDF
+    </button>
+  </div>
+
+  <div class="card no-print">
+    <form [formGroup]="form" (ngSubmit)="generer()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Année scolaire *</label>
+          <select formControlName="anneeScolaireId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let annee of annees" [ngValue]="annee.id">
+              {{ annee.libelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Période *</label>
+          <select formControlName="periode">
+            <option *ngFor="let periode of periodes" [value]="periode">
+              {{ periode }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" [disabled]="loading">
+          {{ loading ? 'Calcul...' : 'Générer le palmarès' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="errorMessage" class="error no-print">
+    {{ errorMessage }}
+  </div>
+
+  <section *ngIf="hasResult()" class="palmares-a4">
+    <header class="school-header">
+      <div>
+        <h1>SCOLARIS</h1>
+        <p>Système de gestion scolaire</p>
+      </div>
+
+      <div class="doc-title">
+        <h2>PALMARÈS ÉTABLISSEMENT</h2>
+        <span>{{ periodeLibelle }}</span>
+      </div>
+    </header>
+
+    <div class="meta-row">
+      <div>
+        <span>Année scolaire</span>
+        <strong>{{ anneeLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Élèves classés</span>
+        <strong>{{ palmares.length }}</strong>
+      </div>
+
+      <div>
+        <span>Prix d’excellence</span>
+        <strong>{{ excellence.length }}</strong>
+      </div>
+    </div>
+
+    <div class="winner-box" *ngIf="top10.length > 0">
+      <span>Major de l’établissement</span>
+      <strong>
+        {{ top10[0].nom }} {{ top10[0].prenom }}
+      </strong>
+      <p>
+        {{ top10[0].classeLibelle }} — {{ top10[0].moyenneGenerale }}/20
+      </p>
+    </div>
+
+    <h3>Top 10 établissement</h3>
+
+    <table>
+      <thead>
+      <tr>
+        <th>Rang</th>
+        <th>Matricule</th>
+        <th>Élève</th>
+        <th>Classe</th>
+        <th>Moyenne</th>
+        <th>Appréciation</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let item of top10">
+        <td>
+          <strong class="rank-badge">{{ item.rangEtablissement }}</strong>
+        </td>
+        <td>{{ item.matricule }}</td>
+        <td>{{ item.nom }} {{ item.prenom }}</td>
+        <td>{{ item.classeLibelle }}</td>
+        <td>
+          <strong class="average-badge">{{ item.moyenneGenerale }}/20</strong>
+        </td>
+        <td>{{ item.appreciation }}</td>
+      </tr>
+      </tbody>
+    </table>
+
+    <h3 *ngIf="excellence.length > 0">Prix d’excellence</h3>
+
+    <table *ngIf="excellence.length > 0">
+      <thead>
+      <tr>
+        <th>Rang établissement</th>
+        <th>Matricule</th>
+        <th>Élève</th>
+        <th>Classe</th>
+        <th>Moyenne</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let item of excellence">
+        <td>{{ item.rangEtablissement }}</td>
+        <td>{{ item.matricule }}</td>
+        <td>{{ item.nom }} {{ item.prenom }}</td>
+        <td>{{ item.classeLibelle }}</td>
+        <td>{{ item.moyenneGenerale }}/20</td>
+      </tr>
+      </tbody>
+    </table>
+
+    <footer class="signature-row">
+      <div>
+        <span>Responsable pédagogique</span>
+      </div>
+
+      <div>
+        <span>Le Directeur / La Directrice</span>
+      </div>
+    </footer>
+  </section>
+</div>

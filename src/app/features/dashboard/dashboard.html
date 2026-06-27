@@ -1,0 +1,208 @@
+<div class="dashboard-page">
+  <div class="dashboard-header">
+    <div>
+      <span class="breadcrumb">Accueil / Dashboard</span>
+      <h2>Dashboard Directeur</h2>
+      <p>Vue globale de l’établissement, des élèves, des classes et des alertes académiques.</p>
+    </div>
+
+    <form [formGroup]="form" class="filters" (ngSubmit)="loadDashboard()">
+      <select formControlName="anneeScolaireId">
+        <option [ngValue]="null">Année scolaire</option>
+        <option *ngFor="let annee of annees" [ngValue]="annee.id">
+          {{ annee.libelle }}
+        </option>
+      </select>
+
+      <select formControlName="periode">
+        <option *ngFor="let periode of periodes" [value]="periode">
+          {{ periode }}
+        </option>
+      </select>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Chargement...' : 'Actualiser' }}
+      </button>
+    </form>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Chargement du dashboard...
+  </div>
+
+  <ng-container *ngIf="data && !loading">
+    <div class="stats-grid">
+      <div class="stat-card primary">
+        <span>Total élèves</span>
+        <strong>{{ data.summary.totalEleves }}</strong>
+        <small>{{ data.summary.totalElevesActifs }} actifs</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Enseignants</span>
+        <strong>{{ data.summary.totalEnseignants }}</strong>
+        <small>enseignants actifs</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Classes</span>
+        <strong>{{ data.summary.totalClasses }}</strong>
+        <small>classes actives</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Inscriptions</span>
+        <strong>{{ data.summary.totalInscriptions }}</strong>
+        <small>année sélectionnée</small>
+      </div>
+
+      <div class="stat-card success">
+        <span>Moyenne école</span>
+        <strong>{{ data.summary.moyenneGeneraleEcole }}/20</strong>
+        <small>calcul global</small>
+      </div>
+
+      <div class="stat-card danger">
+        <span>Alertes</span>
+        <strong>{{ getAlertTotal() }}</strong>
+        <small>points à corriger</small>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Répartition par genre</h3>
+          <span>{{ data.summary.totalEleves }} élèves</span>
+        </div>
+
+        <div *ngIf="data.repartitionGenres.length === 0" class="empty">
+          Aucune donnée disponible.
+        </div>
+
+        <div class="progress-list">
+          <div class="progress-item" *ngFor="let item of data.repartitionGenres">
+            <div class="progress-label">
+              <strong>{{ item.genre }}</strong>
+              <span>{{ item.effectif }} élève(s)</span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" [style.width.%]="getGenrePercent(item.effectif)"></div>
+            </div>
+
+            <small>{{ getGenrePercent(item.effectif) }}%</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Alertes académiques</h3>
+          <span>{{ getAlertTotal() }} alerte(s)</span>
+        </div>
+
+        <div class="alerts">
+          <div class="alert-item">
+            <div>
+              <strong>Élèves sans inscription</strong>
+              <span>Élèves actifs non inscrits sur l’année</span>
+            </div>
+            <b>{{ data.alertes.elevesSansInscription }}</b>
+          </div>
+
+          <div class="alert-item">
+            <div>
+              <strong>Classes sans enseignement</strong>
+              <span>Aucune affectation pédagogique</span>
+            </div>
+            <b>{{ data.alertes.classesSansEnseignement }}</b>
+          </div>
+
+          <div class="alert-item">
+            <div>
+              <strong>Matières sans coefficient</strong>
+              <span>Coefficient non défini</span>
+            </div>
+            <b>{{ data.alertes.matieresSansCoefficient }}</b>
+          </div>
+
+          <div class="alert-item">
+            <div>
+              <strong>Évaluations sans notes</strong>
+              <span>Évaluations non encore saisies</span>
+            </div>
+            <b>{{ data.alertes.evaluationsSansNotes }}</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel full">
+      <div class="panel-header">
+        <h3>Répartition par classe</h3>
+        <span>{{ data.repartitionClasses.length }} classe(s)</span>
+      </div>
+
+      <div *ngIf="data.repartitionClasses.length === 0" class="empty">
+        Aucune classe disponible.
+      </div>
+
+      <div class="class-grid">
+        <div class="class-card" *ngFor="let classe of data.repartitionClasses">
+          <div>
+            <h4>{{ classe.classeLibelle }}</h4>
+            <span>{{ classe.effectif }} inscrit(s)</span>
+          </div>
+
+          <strong>{{ classe.moyenneClasse }}/20</strong>
+
+          <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="getClassePercent(classe.effectif)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel full">
+      <div class="panel-header">
+        <h3>Top élèves</h3>
+        <span>{{ data.topEleves.length }} élève(s)</span>
+      </div>
+
+      <div *ngIf="data.topEleves.length === 0" class="empty">
+        Le top élèves sera disponible lorsque les moyennes seront activées dans le dashboard.
+      </div>
+
+      <table *ngIf="data.topEleves.length > 0">
+        <thead>
+        <tr>
+          <th>Rang</th>
+          <th>Matricule</th>
+          <th>Élève</th>
+          <th>Classe</th>
+          <th>Moyenne</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let item of data.topEleves">
+          <td>
+            <span class="rank">{{ item.rang }}</span>
+          </td>
+          <td>{{ item.matricule }}</td>
+          <td>{{ item.nom }} {{ item.prenom }}</td>
+          <td>{{ item.classeLibelle }}</td>
+          <td>
+            <strong>{{ item.moyenneGenerale }}/20</strong>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+</div>

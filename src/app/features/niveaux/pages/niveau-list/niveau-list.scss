@@ -1,0 +1,33 @@
+@use '../../../etablissements/pages/etablissement-list/etablissement-list.scss';
+
+.niveau-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.niveau-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #059669, #2563eb);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.niveau-cell strong {
+  display: block;
+  color: #111827;
+  font-size: 14px;
+}
+
+.niveau-cell span {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 4px;
+}

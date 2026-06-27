@@ -1,0 +1,156 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <span class="breadcrumb">Scolarité / Inscriptions</span>
+      <h2>Inscriptions annuelles</h2>
+      <p>Gérez l’affectation des élèves aux classes par année scolaire.</p>
+    </div>
+
+    <button class="btn-primary" (click)="add()">
+      <i class="bi bi-plus-lg"></i>
+      Nouvelle inscription
+    </button>
+  </div>
+
+  <div class="stats-row">
+    <div class="mini-card">
+      <span>Total</span>
+      <strong>{{ totalElements }}</strong>
+    </div>
+
+    <div class="mini-card">
+      <span>Page</span>
+      <strong>{{ page + 1 }} / {{ totalPages || 1 }}</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          placeholder="Rechercher par élève ou matricule..."
+          [(ngModel)]="keyword"
+          (keyup.enter)="search()">
+      </div>
+
+      <button class="btn-search" (click)="search()">
+        Rechercher
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="state">
+      <i class="bi bi-arrow-repeat"></i>
+      Chargement des inscriptions...
+    </div>
+
+    <div *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!loading && inscriptions.length === 0" class="state">
+      <i class="bi bi-inbox"></i>
+      Aucune inscription trouvée.
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading && inscriptions.length > 0">
+      <table>
+        <thead>
+        <tr>
+          <th>Élève</th>
+          <th>Année</th>
+          <th>Classe</th>
+          <th>Hiérarchie</th>
+          <th>Date</th>
+          <th>Statut</th>
+          <th class="text-end">Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let item of inscriptions">
+          <td>
+            <div class="inscription-cell">
+              <div class="inscription-avatar">
+                {{ item.eleveNom.substring(0, 1) }}{{ item.elevePrenom.substring(0, 1) }}
+              </div>
+
+              <div>
+                <strong>{{ item.eleveNom }} {{ item.elevePrenom }}</strong>
+                <span>{{ item.eleveMatricule }}</span>
+              </div>
+            </div>
+          </td>
+
+          <td>
+            <span class="year-badge">
+              {{ item.anneeScolaireLibelle }}
+            </span>
+          </td>
+
+          <td>
+            <div class="text-main">{{ item.classeLibelle }}</div>
+            <div class="text-muted">{{ item.classeCode }}</div>
+          </td>
+
+          <td>
+            <div class="text-main">{{ item.niveauLibelle }} / {{ item.serieLibelle }}</div>
+            <div class="text-muted">{{ item.cycleLibelle }}</div>
+          </td>
+
+          <td>
+            <div class="text-main">{{ item.dateInscription || '-' }}</div>
+          </td>
+
+          <td>
+            <span
+              class="status active"
+              *ngIf="item.statut === 'INSCRIT'">
+              <i class="bi bi-check-circle"></i>
+              INSCRIT
+            </span>
+
+            <span
+              class="status inactive"
+              *ngIf="item.statut !== 'INSCRIT'">
+              <i class="bi bi-x-circle"></i>
+              {{ item.statut }}
+            </span>
+          </td>
+
+          <td class="text-end">
+            <button class="icon-btn edit" title="Modifier" (click)="edit(item.id)">
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button class="icon-btn deactivate" title="Annuler" (click)="cancel(item.id)">
+              <i class="bi bi-x-lg"></i>
+            </button>
+
+            <button class="icon-btn delete" title="Supprimer" (click)="delete(item.id)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalElements > 0">
+      <button (click)="previousPage()" [disabled]="page === 0">
+        <i class="bi bi-chevron-left"></i>
+        Précédent
+      </button>
+
+      <span>
+        Page {{ page + 1 }} sur {{ totalPages }}
+      </span>
+
+      <button (click)="nextPage()" [disabled]="page >= totalPages - 1">
+        Suivant
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>

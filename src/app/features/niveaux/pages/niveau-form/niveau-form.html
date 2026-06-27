@@ -1,0 +1,102 @@
+<div class="page-header">
+  <div>
+    <span class="breadcrumb">Administration / Niveaux</span>
+    <h2>
+      {{ isEditMode ? 'Modifier un niveau' : 'Nouveau niveau' }}
+    </h2>
+    <p>
+      {{ isEditMode ? 'Mise à jour du niveau scolaire' : 'Création d’un nouveau niveau scolaire' }}
+    </p>
+  </div>
+
+  <button class="btn-secondary" (click)="cancel()">
+    <i class="bi bi-arrow-left"></i>
+    Retour
+  </button>
+</div>
+
+<div class="card">
+  <div *ngIf="loading" class="info">
+    Chargement...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Code *</label>
+        <input
+          type="text"
+          formControlName="code"
+          placeholder="Ex : CP1">
+
+        <small *ngIf="isInvalid('code')">
+          Le code est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Libellé *</label>
+        <input
+          type="text"
+          formControlName="libelle"
+          placeholder="Ex : CP1">
+
+        <small *ngIf="isInvalid('libelle')">
+          Le libellé est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Ordre d'affichage</label>
+        <input
+          type="number"
+          formControlName="ordreAffichage"
+          placeholder="1">
+      </div>
+
+      <div class="form-group">
+        <label>Cycle *</label>
+        <select formControlName="cycleId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option
+            *ngFor="let cycle of cycles"
+            [ngValue]="cycle.id">
+            {{ cycle.libelle }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('cycleId')">
+          Le cycle est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group" *ngIf="isEditMode">
+        <label>Statut</label>
+        <select formControlName="actif">
+          <option [ngValue]="true">Actif</option>
+          <option [ngValue]="false">Inactif</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="cancel()">
+        Annuler
+      </button>
+
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="saving">
+        {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</div>

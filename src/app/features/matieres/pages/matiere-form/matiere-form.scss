@@ -1,0 +1,5 @@
+@use '../../../cycles/pages/cycle-form/cycle-form.scss';
+
+.form-group.full {
+  grid-column: span 2;
+}

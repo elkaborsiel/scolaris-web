@@ -1,0 +1,174 @@
+<div class="page">
+
+  <div class="page-header">
+
+    <div>
+      <span class="breadcrumb">
+        Administration / Paramètres académiques
+      </span>
+
+      <h2>Paramètres académiques</h2>
+
+      <p>
+        Gestion des règles pédagogiques.
+      </p>
+    </div>
+
+    <button
+      class="btn-primary"
+      (click)="add()">
+
+      <i class="bi bi-plus-lg"></i>
+      Nouveau paramétrage
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <div *ngIf="loading" class="state">
+      Chargement...
+    </div>
+
+    <div *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </div>
+
+    <div
+      class="table-wrapper"
+      *ngIf="!loading && data.length > 0">
+
+      <table>
+
+        <thead>
+        <tr>
+
+          <th>Etablissement</th>
+          <th>Année</th>
+          <th>Système</th>
+          <th>Mode</th>
+          <th>Statut</th>
+          <th>Actif</th>
+
+          <th class="text-end">
+            Actions
+          </th>
+
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr *ngFor="let item of data">
+
+          <td>{{ item.etablissementNom }}</td>
+
+          <td>{{ item.anneeScolaireLibelle }}</td>
+
+          <td>{{ item.systemeEvaluation }}</td>
+
+          <td>{{ item.modeCalculNote }}</td>
+
+          <td>{{ item.statut }}</td>
+
+          <td>
+
+            <span
+              *ngIf="item.actif"
+              class="status active">
+
+              Actif
+            </span>
+
+            <span
+              *ngIf="!item.actif"
+              class="status inactive">
+
+              Inactif
+            </span>
+
+          </td>
+
+          <td class="text-end">
+
+            <button
+              class="icon-btn edit"
+              (click)="edit(item.id)">
+
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button
+              *ngIf="item.statut === 'BROUILLON'"
+              class="icon-btn activate"
+              (click)="validate(item.id)">
+
+              <i class="bi bi-check-lg"></i>
+            </button>
+
+            <button
+              *ngIf="item.statut === 'VALIDE'"
+              class="icon-btn deactivate"
+              (click)="archive(item.id)">
+
+              <i class="bi bi-box"></i>
+            </button>
+
+            <button
+              *ngIf="item.actif"
+              class="icon-btn deactivate"
+              (click)="deactivate(item.id)">
+
+              <i class="bi bi-pause"></i>
+            </button>
+
+            <button
+              *ngIf="!item.actif"
+              class="icon-btn activate"
+              (click)="activate(item.id)">
+
+              <i class="bi bi-play"></i>
+            </button>
+
+            <button
+              class="icon-btn delete"
+              (click)="delete(item.id)">
+
+              <i class="bi bi-trash"></i>
+            </button>
+
+          </td>
+
+        </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="pagination">
+
+      <button
+        (click)="previousPage()"
+        [disabled]="page === 0">
+
+        Précédent
+      </button>
+
+      <span>
+        Page {{ page + 1 }}
+      </span>
+
+      <button
+        (click)="nextPage()"
+        [disabled]="page >= totalPages - 1">
+
+        Suivant
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

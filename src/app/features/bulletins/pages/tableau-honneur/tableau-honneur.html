@@ -1,0 +1,196 @@
+<div class="page">
+  <div class="page-header no-print">
+    <div>
+      <span class="breadcrumb">Résultats / Tableau d’honneur</span>
+      <h2>Tableau d’honneur</h2>
+      <p>Générez la liste des élèves distingués selon leurs moyennes.</p>
+    </div>
+
+    <button class="btn-secondary" *ngIf="hasResult()" (click)="imprimer()">
+      <i class="bi bi-printer"></i>
+      Imprimer / PDF
+    </button>
+  </div>
+
+  <div class="card no-print">
+    <form [formGroup]="form" (ngSubmit)="generer()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Classe *</label>
+          <select formControlName="classeId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let classe of classes" [ngValue]="classe.id">
+              {{ classe.libelle }} — {{ classe.niveauLibelle }} / {{ classe.serieLibelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Année scolaire *</label>
+          <select formControlName="anneeScolaireId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let annee of annees" [ngValue]="annee.id">
+              {{ annee.libelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Période *</label>
+          <select formControlName="periode">
+            <option *ngFor="let periode of periodes" [value]="periode">
+              {{ periode }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" [disabled]="loading">
+          {{ loading ? 'Génération...' : 'Générer le tableau' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="errorMessage" class="error no-print">
+    {{ errorMessage }}
+  </div>
+
+  <section *ngIf="hasResult()" class="honor-a4">
+    <header class="school-header">
+      <div>
+        <h1>SCOLARIS</h1>
+        <p>Système de gestion scolaire</p>
+      </div>
+
+      <div class="doc-title">
+        <h2>TABLEAU D’HONNEUR</h2>
+        <span>{{ periodeLibelle }}</span>
+      </div>
+    </header>
+
+    <div class="meta-row">
+      <div>
+        <span>Année scolaire</span>
+        <strong>{{ anneeLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Classe</span>
+        <strong>{{ classeLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Total distingués</span>
+        <strong>{{ excellence.length + felicitations.length + encouragements.length + admis.length }}</strong>
+      </div>
+    </div>
+
+    <div class="honor-section excellence" *ngIf="excellence.length > 0">
+      <h3>Prix d’excellence — Moyenne ≥ 16</h3>
+      <table>
+        <thead>
+        <tr>
+          <th>Rang</th>
+          <th>Matricule</th>
+          <th>Élève</th>
+          <th>Moyenne</th>
+          <th>Appréciation</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let item of excellence">
+          <td>{{ item.rang }}</td>
+          <td>{{ item.matricule }}</td>
+          <td>{{ item.nom }} {{ item.prenom }}</td>
+          <td><strong>{{ item.moyenneGenerale }}/20</strong></td>
+          <td>{{ item.appreciation }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="honor-section felicitations" *ngIf="felicitations.length > 0">
+      <h3>Félicitations — Moyenne ≥ 14</h3>
+      <table>
+        <thead>
+        <tr>
+          <th>Rang</th>
+          <th>Matricule</th>
+          <th>Élève</th>
+          <th>Moyenne</th>
+          <th>Appréciation</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let item of felicitations">
+          <td>{{ item.rang }}</td>
+          <td>{{ item.matricule }}</td>
+          <td>{{ item.nom }} {{ item.prenom }}</td>
+          <td><strong>{{ item.moyenneGenerale }}/20</strong></td>
+          <td>{{ item.appreciation }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="honor-section encouragements" *ngIf="encouragements.length > 0">
+      <h3>Encouragements — Moyenne ≥ 12</h3>
+      <table>
+        <thead>
+        <tr>
+          <th>Rang</th>
+          <th>Matricule</th>
+          <th>Élève</th>
+          <th>Moyenne</th>
+          <th>Appréciation</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let item of encouragements">
+          <td>{{ item.rang }}</td>
+          <td>{{ item.matricule }}</td>
+          <td>{{ item.nom }} {{ item.prenom }}</td>
+          <td><strong>{{ item.moyenneGenerale }}/20</strong></td>
+          <td>{{ item.appreciation }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="honor-section admis" *ngIf="admis.length > 0">
+      <h3>Admis — Moyenne ≥ 10</h3>
+      <table>
+        <thead>
+        <tr>
+          <th>Rang</th>
+          <th>Matricule</th>
+          <th>Élève</th>
+          <th>Moyenne</th>
+          <th>Appréciation</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let item of admis">
+          <td>{{ item.rang }}</td>
+          <td>{{ item.matricule }}</td>
+          <td>{{ item.nom }} {{ item.prenom }}</td>
+          <td><strong>{{ item.moyenneGenerale }}/20</strong></td>
+          <td>{{ item.appreciation }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="signature-row">
+      <div>
+        <span>Responsable pédagogique</span>
+      </div>
+
+      <div>
+        <span>Le Directeur / La Directrice</span>
+      </div>
+    </footer>
+  </section>
+</div>

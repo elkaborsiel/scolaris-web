@@ -1,0 +1,33 @@
+@use '../../../cycles/pages/cycle-form/cycle-form.scss';
+
+h3 {
+  margin: 24px 0 16px;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.form-group.full {
+  grid-column: span 2;
+}
+
+.matricule-box {
+  background: #ecfeff;
+  color: #155e75;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.matricule-box span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0891b2;
+}
+
+.matricule-box strong {
+  font-size: 20px;
+  font-weight: 900;
+}

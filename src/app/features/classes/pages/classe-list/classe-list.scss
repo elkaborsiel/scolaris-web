@@ -1,0 +1,60 @@
+@use '../../../etablissements/pages/etablissement-list/etablissement-list.scss';
+
+.classe-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.classe-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #db2777, #2563eb);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.classe-cell strong {
+  display: block;
+  color: #111827;
+  font-size: 14px;
+}
+
+.classe-cell span {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.type-badge {
+  background: #fdf2f8;
+  color: #9d174d;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cycle-badge {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.capacity-badge {
+  background: #ecfdf5;
+  color: #047857;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}

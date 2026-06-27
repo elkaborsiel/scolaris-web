@@ -1,0 +1,12 @@
+@use '../../../cycles/pages/cycle-form/cycle-form.scss';
+
+h3 {
+  margin: 24px 0 16px;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.form-group.full {
+  grid-column: span 2;
+}

@@ -1,0 +1,163 @@
+.page {
+  padding: 1rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.page-header h2 {
+  margin: 0;
+}
+
+.page-header p {
+  margin: .25rem 0 0;
+  color: #6c757d;
+}
+
+.breadcrumb {
+  font-size: .85rem;
+  color: #6c757d;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f8f9fa;
+}
+
+th {
+  text-align: left;
+  padding: .85rem;
+  font-weight: 600;
+  border-bottom: 1px solid #dee2e6;
+}
+
+td {
+  padding: .85rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.text-end {
+  text-align: right;
+}
+
+.status {
+  padding: .25rem .6rem;
+  border-radius: 20px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.status.active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: .35rem;
+  margin-left: .25rem;
+  font-size: 1rem;
+}
+
+.icon-btn.edit {
+  color: #0d6efd;
+}
+
+.icon-btn.activate {
+  color: #198754;
+}
+
+.icon-btn.deactivate {
+  color: #fd7e14;
+}
+
+.icon-btn.delete {
+  color: #dc3545;
+}
+
+.btn-primary {
+  background: #0d6efd;
+  color: white;
+  border: none;
+  padding: .75rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: .9;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pagination button {
+  border: 1px solid #dee2e6;
+  background: white;
+  padding: .5rem .75rem;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.pagination button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.state {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d;
+}
+
+.error {
+  text-align: center;
+  padding: 1rem;
+  color: #dc3545;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  th,
+  td {
+    white-space: nowrap;
+  }
+}

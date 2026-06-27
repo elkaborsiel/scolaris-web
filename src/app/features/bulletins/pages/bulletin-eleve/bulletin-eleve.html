@@ -1,0 +1,162 @@
+<div class="page">
+  <div class="page-header no-print">
+    <div>
+      <span class="breadcrumb">Résultats / Bulletin élève</span>
+      <h2>Bulletin élève</h2>
+      <p>Calculez et imprimez le bulletin individuel d’un élève.</p>
+    </div>
+
+    <button class="btn-secondary" *ngIf="bulletin" (click)="imprimer()">
+      <i class="bi bi-printer"></i>
+      Imprimer / PDF
+    </button>
+  </div>
+
+  <div class="card no-print">
+    <form [formGroup]="form" (ngSubmit)="calculer()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Élève *</label>
+          <select formControlName="eleveId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let eleve of eleves" [ngValue]="eleve.id">
+              {{ eleve.matricule }} — {{ eleve.nom }} {{ eleve.prenom }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Année scolaire *</label>
+          <select formControlName="anneeScolaireId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let annee of annees" [ngValue]="annee.id">
+              {{ annee.libelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Période *</label>
+          <select formControlName="periode">
+            <option *ngFor="let periode of periodes" [value]="periode">
+              {{ periode }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" [disabled]="loading">
+          {{ loading ? 'Calcul...' : 'Générer le bulletin' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="errorMessage" class="error no-print">
+    {{ errorMessage }}
+  </div>
+
+  <section *ngIf="bulletin" class="bulletin-a4">
+    <header class="school-header">
+      <div>
+        <h1>SCOLARIS</h1>
+        <p>Système de gestion scolaire</p>
+      </div>
+
+      <div class="doc-title">
+        <h2>BULLETIN DE NOTES</h2>
+        <span>{{ bulletin.periode }}</span>
+      </div>
+    </header>
+
+    <div class="meta-row">
+      <div>
+        <span>Année scolaire</span>
+        <strong>{{ bulletin.anneeScolaireLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Classe</span>
+        <strong>{{ bulletin.classeLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Matricule</span>
+        <strong>{{ bulletin.matricule }}</strong>
+      </div>
+    </div>
+
+    <div class="student-box">
+      <div>
+        <span>Nom et prénom</span>
+        <strong>{{ bulletin.nom }} {{ bulletin.prenom }}</strong>
+      </div>
+
+      <div>
+        <span>Décision</span>
+        <strong>{{ getDecision() }}</strong>
+      </div>
+    </div>
+
+    <table class="marks-table">
+      <thead>
+      <tr>
+        <th>Matière</th>
+        <th class="center">Nb notes</th>
+        <th class="center">Moyenne /20</th>
+        <th class="center">Coefficient</th>
+        <th class="center">Total pondéré</th>
+        <th>Appréciation</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let item of bulletin.moyennesMatieres">
+        <td>
+          <strong>{{ item.matiereLibelle }}</strong>
+          <span>{{ item.matiereCode }}</span>
+        </td>
+
+        <td class="center">{{ item.nombreNotes }}</td>
+        <td class="center">{{ item.moyenne }}</td>
+        <td class="center">{{ item.coefficient }}</td>
+        <td class="center">{{ item.totalPondere }}</td>
+        <td>{{ item.moyenne >= 10 ? 'Satisfaisant' : 'Insuffisant' }}</td>
+      </tr>
+      </tbody>
+    </table>
+
+    <div class="result-grid">
+      <div>
+        <span>Total points</span>
+        <strong>{{ bulletin.totalPoints }}</strong>
+      </div>
+
+      <div>
+        <span>Total coefficients</span>
+        <strong>{{ bulletin.totalCoefficients }}</strong>
+      </div>
+
+      <div class="average">
+        <span>Moyenne générale</span>
+        <strong>{{ bulletin.moyenneGenerale }}/20</strong>
+      </div>
+
+      <div>
+        <span>Appréciation</span>
+        <strong>{{ bulletin.appreciation }}</strong>
+      </div>
+    </div>
+
+    <footer class="signature-row">
+      <div>
+        <span>Visa du parent</span>
+      </div>
+
+      <div>
+        <span>Le Directeur / La Directrice</span>
+      </div>
+    </footer>
+  </section>
+</div>

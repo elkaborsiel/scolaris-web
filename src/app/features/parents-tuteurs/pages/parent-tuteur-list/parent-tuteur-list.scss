@@ -1,0 +1,59 @@
+@use '../../../etablissements/pages/etablissement-list/etablissement-list.scss';
+
+.parent-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.parent-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #9333ea, #2563eb);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.parent-cell strong {
+  display: block;
+  color: #111827;
+  font-size: 14px;
+}
+
+.parent-cell span {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.profession-badge {
+  background: #f3e8ff;
+  color: #6b21a8;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-secondary {
+  border: none;
+  background: #e5e7eb;
+  color: #111827;
+  padding: 13px 18px;
+  border-radius: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}

@@ -1,0 +1,61 @@
+@use '../../../etablissements/pages/etablissement-list/etablissement-list.scss';
+
+.student-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #dc2626, #2563eb);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.student-cell strong {
+  display: block;
+  color: #111827;
+  font-size: 14px;
+}
+
+.student-cell span {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.date-badge,
+.justify-badge {
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.date-badge {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.justify-badge.ok {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.justify-badge.reject {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.justify-badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+}

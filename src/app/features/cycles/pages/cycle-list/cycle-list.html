@@ -1,0 +1,153 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <span class="breadcrumb">Administration / Cycles</span>
+      <h2>Cycles</h2>
+      <p>Gérez les cycles pédagogiques des établissements.</p>
+    </div>
+
+    <button class="btn-primary" (click)="add()">
+      <i class="bi bi-plus-lg"></i>
+      Nouveau cycle
+    </button>
+  </div>
+
+  <div class="stats-row">
+    <div class="mini-card">
+      <span>Total</span>
+      <strong>{{ totalElements }}</strong>
+    </div>
+
+    <div class="mini-card">
+      <span>Page</span>
+      <strong>{{ page + 1 }} / {{ totalPages || 1 }}</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          placeholder="Rechercher par code ou libellé..."
+          [(ngModel)]="keyword"
+          (keyup.enter)="search()">
+      </div>
+
+      <button class="btn-search" (click)="search()">
+        Rechercher
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="state">
+      <i class="bi bi-arrow-repeat"></i>
+      Chargement des cycles...
+    </div>
+
+    <div *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!loading && cycles.length === 0" class="state">
+      <i class="bi bi-inbox"></i>
+      Aucun cycle trouvé.
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading && cycles.length > 0">
+      <table>
+        <thead>
+        <tr>
+          <th>Cycle</th>
+          <th>Établissement</th>
+          <th>Ordre</th>
+          <th>Statut</th>
+          <th class="text-end">Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let item of cycles">
+          <td>
+            <div class="cycle-cell">
+              <div class="cycle-logo">
+                {{ item.libelle.substring(0, 2) }}
+              </div>
+
+              <div>
+                <strong>{{ item.libelle }}</strong>
+                <span>{{ item.code }}</span>
+              </div>
+            </div>
+          </td>
+
+          <td>
+            <div class="text-main">{{ item.etablissementNom || '-' }}</div>
+            <div class="text-muted">ID : {{ item.etablissementId }}</div>
+          </td>
+
+          <td>
+            <span class="order-badge">
+              {{ item.ordreAffichage || '-' }}
+            </span>
+          </td>
+
+          <td>
+            <span class="status active" *ngIf="item.actif">
+              <i class="bi bi-check-circle"></i>
+              Actif
+            </span>
+
+            <span class="status inactive" *ngIf="!item.actif">
+              <i class="bi bi-x-circle"></i>
+              Inactif
+            </span>
+          </td>
+
+          <td class="text-end">
+            <button class="icon-btn edit" title="Modifier" (click)="edit(item.id)">
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button
+              *ngIf="!item.actif"
+              class="icon-btn activate"
+              title="Activer"
+              (click)="activate(item.id)">
+              <i class="bi bi-check-lg"></i>
+            </button>
+
+            <button
+              *ngIf="item.actif"
+              class="icon-btn deactivate"
+              title="Désactiver"
+              (click)="deactivate(item.id)">
+              <i class="bi bi-pause"></i>
+            </button>
+
+            <button class="icon-btn delete" title="Supprimer" (click)="delete(item.id)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalElements > 0">
+      <button (click)="previousPage()" [disabled]="page === 0">
+        <i class="bi bi-chevron-left"></i>
+        Précédent
+      </button>
+
+      <span>
+        Page {{ page + 1 }} sur {{ totalPages }}
+      </span>
+
+      <button (click)="nextPage()" [disabled]="page >= totalPages - 1">
+        Suivant
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>

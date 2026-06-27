@@ -1,0 +1,42 @@
+@use '../../../etablissements/pages/etablissement-list/etablissement-list.scss';
+
+.inscription-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inscription-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #16a34a, #2563eb);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.inscription-cell strong {
+  display: block;
+  color: #111827;
+  font-size: 14px;
+}
+
+.inscription-cell span {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.year-badge {
+  background: #ecfdf5;
+  color: #047857;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}

@@ -1,0 +1,120 @@
+<div class="page-header">
+  <div>
+    <span class="breadcrumb">Discipline / Absences</span>
+    <h2>
+      {{ isEditMode ? 'Modifier une absence' : 'Nouvelle absence' }}
+    </h2>
+    <p>
+      {{ isEditMode ? 'Mise à jour de l’absence' : 'Enregistrement d’une absence élève' }}
+    </p>
+  </div>
+
+  <button class="btn-secondary" (click)="cancel()">
+    <i class="bi bi-arrow-left"></i>
+    Retour
+  </button>
+</div>
+
+<div class="card">
+  <div *ngIf="loading" class="info">
+    Chargement...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()">
+    <h3>Informations absence</h3>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Date absence *</label>
+        <input type="date" formControlName="dateAbsence">
+
+        <small *ngIf="isInvalid('dateAbsence')">
+          La date est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Élève *</label>
+        <select formControlName="eleveId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option *ngFor="let eleve of eleves" [ngValue]="eleve.id">
+            {{ eleve.matricule }} — {{ eleve.nom }} {{ eleve.prenom }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('eleveId')">
+          L'élève est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Classe *</label>
+        <select formControlName="classeId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option *ngFor="let classe of classes" [ngValue]="classe.id">
+            {{ classe.libelle }} — {{ classe.niveauLibelle }} / {{ classe.serieLibelle }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('classeId')">
+          La classe est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Année scolaire *</label>
+        <select formControlName="anneeScolaireId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option *ngFor="let annee of annees" [ngValue]="annee.id">
+            {{ annee.libelle }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('anneeScolaireId')">
+          L'année scolaire est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group" *ngIf="isEditMode">
+        <label>Justification *</label>
+        <select formControlName="statutJustification">
+          <option *ngFor="let statut of statuts" [value]="statut">
+            {{ statut }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group" *ngIf="isEditMode">
+        <label>Statut</label>
+        <select formControlName="actif">
+          <option [ngValue]="true">Actif</option>
+          <option [ngValue]="false">Inactif</option>
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <label>Motif</label>
+        <input type="text" formControlName="motif" placeholder="Ex : Maladie, voyage, raison familiale">
+      </div>
+
+      <div class="form-group full">
+        <label>Observation</label>
+        <input type="text" formControlName="observation" placeholder="Observation complémentaire">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" (click)="cancel()">
+        Annuler
+      </button>
+
+      <button type="submit" class="btn-primary" [disabled]="saving">
+        {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</div>

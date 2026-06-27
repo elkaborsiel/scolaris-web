@@ -1,0 +1,15 @@
+.scolaris-layout {
+  min-height: 100vh;
+  display: flex;
+  background: #f4f6fb;
+}
+
+.scolaris-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.scolaris-content {
+  padding: 24px;
+}

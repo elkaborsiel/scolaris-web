@@ -1,0 +1,108 @@
+<div class="page-header">
+  <div>
+    <span class="breadcrumb">Pédagogie / Notes</span>
+    <h2>
+      {{ isEditMode ? 'Modifier une note' : 'Nouvelle note' }}
+    </h2>
+    <p>
+      Saisissez la note d’un élève pour une évaluation donnée.
+    </p>
+  </div>
+
+  <button class="btn-secondary" (click)="cancel()">
+    <i class="bi bi-arrow-left"></i>
+    Retour
+  </button>
+</div>
+
+<div class="card">
+  <div *ngIf="loading" class="info">
+    Chargement...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()">
+    <h3>Informations de la note</h3>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Élève *</label>
+        <select formControlName="eleveId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option *ngFor="let eleve of eleves" [ngValue]="eleve.id">
+            {{ eleve.matricule }} — {{ eleve.nom }} {{ eleve.prenom }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('eleveId')">
+          L'élève est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Évaluation *</label>
+        <select formControlName="evaluationId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option *ngFor="let evaluation of evaluations" [ngValue]="evaluation.id">
+            {{ evaluation.libelle }} — {{ evaluation.matiereLibelle }} / {{ evaluation.classeLibelle }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('evaluationId')">
+          L'évaluation est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Valeur *</label>
+        <input
+          type="number"
+          step="0.25"
+          formControlName="valeur"
+          [readonly]="form.get('absent')?.value">
+
+        <small *ngIf="isInvalid('valeur')">
+          La note est obligatoire et doit respecter le barème.
+        </small>
+      </div>
+
+      <div class="form-group" *ngIf="selectedEvaluation">
+        <label>Barème</label>
+        <input type="text" [value]="selectedEvaluation.bareme" readonly>
+      </div>
+
+      <div class="form-group" *ngIf="isEditMode">
+        <label>Statut</label>
+        <select formControlName="actif">
+          <option [ngValue]="true">Actif</option>
+          <option [ngValue]="false">Inactif</option>
+        </select>
+      </div>
+
+      <div class="form-group checkbox-line">
+        <label>
+          <input type="checkbox" formControlName="absent">
+          Élève absent
+        </label>
+      </div>
+
+      <div class="form-group full">
+        <label>Appréciation</label>
+        <input type="text" formControlName="appreciation" placeholder="Ex : BIEN">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" (click)="cancel()">
+        Annuler
+      </button>
+
+      <button type="submit" class="btn-primary" [disabled]="saving">
+        {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,151 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <span class="breadcrumb">Pédagogie / Enseignements</span>
+      <h2>Enseignements</h2>
+      <p>Affectez les enseignants aux matières, classes et années scolaires.</p>
+    </div>
+
+    <button class="btn-primary" (click)="add()">
+      <i class="bi bi-plus-lg"></i>
+      Nouvel enseignement
+    </button>
+  </div>
+
+  <div class="stats-row">
+    <div class="mini-card">
+      <span>Total</span>
+      <strong>{{ totalElements }}</strong>
+    </div>
+
+    <div class="mini-card">
+      <span>Page</span>
+      <strong>{{ page + 1 }} / {{ totalPages || 1 }}</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <div *ngIf="loading" class="state">
+      <i class="bi bi-arrow-repeat"></i>
+      Chargement des enseignements...
+    </div>
+
+    <div *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!loading && enseignements.length === 0" class="state">
+      <i class="bi bi-inbox"></i>
+      Aucun enseignement trouvé.
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading && enseignements.length > 0">
+      <table>
+        <thead>
+        <tr>
+          <th>Enseignant</th>
+          <th>Matière</th>
+          <th>Classe</th>
+          <th>Année</th>
+          <th>Établissement</th>
+          <th>Statut</th>
+          <th class="text-end">Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let item of enseignements">
+          <td>
+            <div class="teacher-cell">
+              <div class="teacher-avatar">
+                {{ item.enseignantNom.substring(0, 1) }}{{ item.enseignantPrenom.substring(0, 1) }}
+              </div>
+
+              <div>
+                <strong>{{ item.enseignantNom }} {{ item.enseignantPrenom }}</strong>
+                <span>{{ item.enseignantMatricule }}</span>
+              </div>
+            </div>
+          </td>
+
+          <td>
+            <span class="matiere-badge">
+              {{ item.matiereLibelle }}
+            </span>
+            <div class="text-muted">{{ item.matiereCode }}</div>
+          </td>
+
+          <td>
+            <div class="text-main">{{ item.classeLibelle }}</div>
+            <div class="text-muted">{{ item.classeCode }}</div>
+          </td>
+
+          <td>
+            <span class="year-badge">
+              {{ item.anneeScolaireLibelle }}
+            </span>
+          </td>
+
+          <td>
+            <div class="text-main">{{ item.etablissementNom || '-' }}</div>
+          </td>
+
+          <td>
+            <span class="status active" *ngIf="item.actif">
+              <i class="bi bi-check-circle"></i>
+              Actif
+            </span>
+
+            <span class="status inactive" *ngIf="!item.actif">
+              <i class="bi bi-x-circle"></i>
+              Inactif
+            </span>
+          </td>
+
+          <td class="text-end">
+            <button class="icon-btn edit" title="Modifier" (click)="edit(item.id)">
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button
+              *ngIf="!item.actif"
+              class="icon-btn activate"
+              title="Activer"
+              (click)="activate(item.id)">
+              <i class="bi bi-check-lg"></i>
+            </button>
+
+            <button
+              *ngIf="item.actif"
+              class="icon-btn deactivate"
+              title="Désactiver"
+              (click)="deactivate(item.id)">
+              <i class="bi bi-pause"></i>
+            </button>
+
+            <button class="icon-btn delete" title="Supprimer" (click)="delete(item.id)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalElements > 0">
+      <button (click)="previousPage()" [disabled]="page === 0">
+        <i class="bi bi-chevron-left"></i>
+        Précédent
+      </button>
+
+      <span>
+        Page {{ page + 1 }} sur {{ totalPages }}
+      </span>
+
+      <button (click)="nextPage()" [disabled]="page >= totalPages - 1">
+        Suivant
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>

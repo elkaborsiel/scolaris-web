@@ -1,0 +1,111 @@
+<div class="page-header">
+  <div>
+    <span class="breadcrumb">Pédagogie / Coefficients</span>
+    <h2>
+      {{ isEditMode ? 'Modifier un coefficient' : 'Nouveau coefficient matière' }}
+    </h2>
+    <p>
+      Définissez le coefficient d’une matière selon le niveau, la série et l’année scolaire.
+    </p>
+  </div>
+
+  <button class="btn-secondary" (click)="cancel()">
+    <i class="bi bi-arrow-left"></i>
+    Retour
+  </button>
+</div>
+
+<div class="card">
+  <div *ngIf="loading" class="info">
+    Chargement...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()">
+    <h3>Configuration du coefficient</h3>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Matière *</label>
+        <select formControlName="matiereId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option *ngFor="let matiere of matieres" [ngValue]="matiere.id">
+            {{ matiere.libelle }} — {{ matiere.code }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('matiereId')">
+          La matière est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Niveau *</label>
+        <select formControlName="niveauId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option *ngFor="let niveau of niveaux" [ngValue]="niveau.id">
+            {{ niveau.libelle }} — {{ niveau.cycleLibelle }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('niveauId')">
+          Le niveau est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Série</label>
+        <select formControlName="serieId">
+          <option [ngValue]="null">Toutes les séries</option>
+          <option *ngFor="let serie of series" [ngValue]="serie.id">
+            {{ serie.libelle }} — {{ serie.niveauLibelle }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Année scolaire *</label>
+        <select formControlName="anneeScolaireId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option *ngFor="let annee of annees" [ngValue]="annee.id">
+            {{ annee.libelle }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('anneeScolaireId')">
+          L'année scolaire est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Coefficient *</label>
+        <input type="number" step="0.1" formControlName="coefficient">
+
+        <small *ngIf="isInvalid('coefficient')">
+          Le coefficient doit être supérieur à zéro.
+        </small>
+      </div>
+
+      <div class="form-group" *ngIf="isEditMode">
+        <label>Statut</label>
+        <select formControlName="actif">
+          <option [ngValue]="true">Actif</option>
+          <option [ngValue]="false">Inactif</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" (click)="cancel()">
+        Annuler
+      </button>
+
+      <button type="submit" class="btn-primary" [disabled]="saving">
+        {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</div>

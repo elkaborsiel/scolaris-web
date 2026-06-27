@@ -1,0 +1,117 @@
+<div class="page-header">
+  <div>
+    <span class="breadcrumb">Scolarité / Parents & Tuteurs</span>
+    <h2>
+      {{ isEditMode ? 'Modifier un parent/tuteur' : 'Nouveau parent/tuteur' }}
+    </h2>
+    <p>
+      {{ isEditMode ? 'Mise à jour des informations du responsable' : 'Création d’un nouveau responsable d’élève' }}
+    </p>
+  </div>
+
+  <button class="btn-secondary" (click)="cancel()">
+    <i class="bi bi-arrow-left"></i>
+    Retour
+  </button>
+</div>
+
+<div class="card">
+  <div *ngIf="loading" class="info">
+    Chargement...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()">
+    <h3>Identité</h3>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nom *</label>
+        <input type="text" formControlName="nom" placeholder="Ex : KONE">
+
+        <small *ngIf="isInvalid('nom')">
+          Le nom est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Prénom *</label>
+        <input type="text" formControlName="prenom" placeholder="Ex : Adama">
+
+        <small *ngIf="isInvalid('prenom')">
+          Le prénom est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Profession</label>
+        <input type="text" formControlName="profession" placeholder="Ex : Commerçant">
+      </div>
+
+      <div class="form-group">
+        <label>Établissement *</label>
+        <select formControlName="etablissementId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option
+            *ngFor="let etablissement of etablissements"
+            [ngValue]="etablissement.id">
+            {{ etablissement.nom }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('etablissementId')">
+          L'établissement est obligatoire.
+        </small>
+      </div>
+    </div>
+
+    <h3>Contact</h3>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Téléphone principal</label>
+        <input type="text" formControlName="telephone" placeholder="+22670000000">
+      </div>
+
+      <div class="form-group">
+        <label>Téléphone secondaire</label>
+        <input type="text" formControlName="telephoneSecondaire" placeholder="+22671000000">
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="parent@example.com">
+
+        <small *ngIf="isInvalid('email')">
+          Email invalide.
+        </small>
+      </div>
+
+      <div class="form-group full">
+        <label>Adresse</label>
+        <input type="text" formControlName="adresse" placeholder="Adresse complète">
+      </div>
+
+      <div class="form-group" *ngIf="isEditMode">
+        <label>Statut</label>
+        <select formControlName="actif">
+          <option [ngValue]="true">Actif</option>
+          <option [ngValue]="false">Inactif</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" (click)="cancel()">
+        Annuler
+      </button>
+
+      <button type="submit" class="btn-primary" [disabled]="saving">
+        {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</div>

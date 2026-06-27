@@ -1,0 +1,144 @@
+<div class="page-header">
+  <div>
+    <span class="breadcrumb">Pédagogie / Enseignants</span>
+    <h2>
+      {{ isEditMode ? 'Modifier un enseignant' : 'Nouvel enseignant' }}
+    </h2>
+    <p>
+      {{ isEditMode ? 'Mise à jour des informations de l’enseignant' : 'Création d’un nouvel enseignant' }}
+    </p>
+  </div>
+
+  <button class="btn-secondary" (click)="cancel()">
+    <i class="bi bi-arrow-left"></i>
+    Retour
+  </button>
+</div>
+
+<div class="card">
+  <div *ngIf="loading" class="info">
+    Chargement...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()">
+    <h3>Identité</h3>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Matricule *</label>
+        <input type="text" formControlName="matricule" placeholder="Ex : ENS-2026-0001">
+
+        <small *ngIf="isInvalid('matricule')">
+          Le matricule est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Nom *</label>
+        <input type="text" formControlName="nom" placeholder="Ex : OUEDRAOGO">
+
+        <small *ngIf="isInvalid('nom')">
+          Le nom est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Prénom *</label>
+        <input type="text" formControlName="prenom" placeholder="Ex : Issa">
+
+        <small *ngIf="isInvalid('prenom')">
+          Le prénom est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Genre</label>
+        <select formControlName="genre">
+          <option value="">Sélectionner</option>
+          <option *ngFor="let genre of genres" [value]="genre">
+            {{ genre }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Date de naissance</label>
+        <input type="date" formControlName="dateNaissance">
+      </div>
+
+      <div class="form-group">
+        <label>Établissement *</label>
+        <select formControlName="etablissementId">
+          <option [ngValue]="null">Sélectionner</option>
+          <option *ngFor="let etablissement of etablissements" [ngValue]="etablissement.id">
+            {{ etablissement.nom }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('etablissementId')">
+          L'établissement est obligatoire.
+        </small>
+      </div>
+    </div>
+
+    <h3>Contact et qualification</h3>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="text" formControlName="telephone" placeholder="+22670000000">
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="enseignant@example.com">
+
+        <small *ngIf="isInvalid('email')">
+          Email invalide.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Spécialité</label>
+        <input type="text" formControlName="specialite" placeholder="Ex : Mathématiques">
+      </div>
+
+      <div class="form-group">
+        <label>Diplôme</label>
+        <input type="text" formControlName="diplome" placeholder="Ex : Master">
+      </div>
+
+      <div class="form-group">
+        <label>Date recrutement</label>
+        <input type="date" formControlName="dateRecrutement">
+      </div>
+
+      <div class="form-group" *ngIf="isEditMode">
+        <label>Statut</label>
+        <select formControlName="actif">
+          <option [ngValue]="true">Actif</option>
+          <option [ngValue]="false">Inactif</option>
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <label>Adresse</label>
+        <input type="text" formControlName="adresse" placeholder="Adresse complète">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" (click)="cancel()">
+        Annuler
+      </button>
+
+      <button type="submit" class="btn-primary" [disabled]="saving">
+        {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</div>

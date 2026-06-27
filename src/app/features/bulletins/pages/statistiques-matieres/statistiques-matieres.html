@@ -1,0 +1,191 @@
+<div class="page">
+  <div class="page-header no-print">
+    <div>
+      <span class="breadcrumb">Résultats / Statistiques matières</span>
+      <h2>Statistiques matières</h2>
+      <p>Analysez les performances d’une matière par classe, année et période.</p>
+    </div>
+
+    <button class="btn-secondary" *ngIf="hasResult()" (click)="imprimer()">
+      <i class="bi bi-printer"></i>
+      Imprimer / PDF
+    </button>
+  </div>
+
+  <div class="card no-print">
+    <form [formGroup]="form" (ngSubmit)="generer()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Classe *</label>
+          <select formControlName="classeId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let classe of classes" [ngValue]="classe.id">
+              {{ classe.libelle }} — {{ classe.niveauLibelle }} / {{ classe.serieLibelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Matière *</label>
+          <select formControlName="matiereId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let matiere of matieres" [ngValue]="matiere.id">
+              {{ matiere.libelle }} — {{ matiere.code }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Année scolaire *</label>
+          <select formControlName="anneeScolaireId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let annee of annees" [ngValue]="annee.id">
+              {{ annee.libelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Période *</label>
+          <select formControlName="periode">
+            <option *ngFor="let periode of periodes" [value]="periode">
+              {{ periode }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" [disabled]="loading">
+          {{ loading ? 'Analyse...' : 'Générer les statistiques' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="errorMessage" class="error no-print">
+    {{ errorMessage }}
+  </div>
+
+  <section *ngIf="hasResult()" class="stats-a4">
+    <header class="school-header">
+      <div>
+        <h1>SCOLARIS</h1>
+        <p>Système de gestion scolaire</p>
+      </div>
+
+      <div class="doc-title">
+        <h2>STATISTIQUES MATIÈRE</h2>
+        <span>{{ periodeLibelle }}</span>
+      </div>
+    </header>
+
+    <div class="meta-row">
+      <div>
+        <span>Année scolaire</span>
+        <strong>{{ anneeLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Classe</span>
+        <strong>{{ classeLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Matière</span>
+        <strong>{{ matiereLibelle }}</strong>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="average">
+        <span>Moyenne matière</span>
+        <strong>{{ moyenneMatiere }}/20</strong>
+      </div>
+
+      <div>
+        <span>Meilleure moyenne</span>
+        <strong>{{ meilleureMoyenne }}/20</strong>
+      </div>
+
+      <div>
+        <span>Plus faible moyenne</span>
+        <strong>{{ plusFaibleMoyenne }}/20</strong>
+      </div>
+
+      <div>
+        <span>Élèves évalués</span>
+        <strong>{{ nombreEleves }}</strong>
+      </div>
+
+      <div>
+        <span>Absences</span>
+        <strong>{{ nombreAbsents }}</strong>
+      </div>
+
+      <div>
+        <span>Taux réussite</span>
+        <strong>{{ tauxReussite }}%</strong>
+      </div>
+
+      <div>
+        <span>Taux échec</span>
+        <strong>{{ tauxEchec }}%</strong>
+      </div>
+    </div>
+
+    <div class="rates">
+      <div>
+        <span>Réussite</span>
+        <div class="track">
+          <div class="fill success" [style.width.%]="getBarWidth(tauxReussite)"></div>
+        </div>
+      </div>
+
+      <div>
+        <span>Échec</span>
+        <div class="track">
+          <div class="fill danger" [style.width.%]="getBarWidth(tauxEchec)"></div>
+        </div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+      <tr>
+        <th>Rang</th>
+        <th>Matricule</th>
+        <th>Élève</th>
+        <th>Nb notes</th>
+        <th>Moyenne</th>
+        <th>Appréciation</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let item of lignes">
+        <td>
+          <strong class="rank-badge">{{ item.rang }}</strong>
+        </td>
+        <td>{{ item.matricule }}</td>
+        <td>{{ item.nom }} {{ item.prenom }}</td>
+        <td>{{ item.nombreNotes }}</td>
+        <td>
+          <strong class="average-badge">{{ item.moyenne }}/20</strong>
+        </td>
+        <td>{{ item.appreciation }}</td>
+      </tr>
+      </tbody>
+    </table>
+
+    <footer class="signature-row">
+      <div>
+        <span>Enseignant responsable</span>
+      </div>
+
+      <div>
+        <span>Responsable pédagogique</span>
+      </div>
+    </footer>
+  </section>
+</div>

@@ -1,0 +1,193 @@
+<div class="page">
+  <div class="page-header no-print">
+    <div>
+      <span class="breadcrumb">Résultats / Bulletin de classe</span>
+      <h2>Bulletin de classe</h2>
+      <p>Classement dynamique avec moyennes par matière.</p>
+    </div>
+
+    <button class="btn-secondary" *ngIf="bulletin" (click)="imprimer()">
+      <i class="bi bi-printer"></i>
+      Imprimer / PDF
+    </button>
+  </div>
+
+  <div class="card no-print">
+    <form [formGroup]="form" (ngSubmit)="calculer()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Classe *</label>
+          <select formControlName="classeId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let classe of classes" [ngValue]="classe.id">
+              {{ classe.libelle }} — {{ classe.niveauLibelle }} / {{ classe.serieLibelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Année scolaire *</label>
+          <select formControlName="anneeScolaireId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let annee of annees" [ngValue]="annee.id">
+              {{ annee.libelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Période *</label>
+          <select formControlName="periode">
+            <option *ngFor="let periode of periodes" [value]="periode">
+              {{ periode }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" [disabled]="loading">
+          {{ loading ? 'Calcul...' : 'Générer le bulletin de classe' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="errorMessage" class="error no-print">
+    {{ errorMessage }}
+  </div>
+
+  <section *ngIf="bulletin" class="classe-a4">
+    <header class="school-header">
+      <div>
+        <h1>SCOLARIS</h1>
+        <p>Système de gestion scolaire</p>
+      </div>
+
+      <div class="doc-title">
+        <h2>BULLETIN DE CLASSE</h2>
+        <span>{{ bulletin.periode }}</span>
+      </div>
+    </header>
+
+    <div class="meta-row">
+      <div>
+        <span>Année scolaire</span>
+        <strong>{{ bulletin.anneeScolaireLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Classe</span>
+        <strong>{{ bulletin.classeLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Effectif</span>
+        <strong>{{ bulletin.effectif }}</strong>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div>
+        <span>Moyenne classe</span>
+        <strong>{{ bulletin.moyenneClasse }}/20</strong>
+      </div>
+
+      <div>
+        <span>Meilleure moyenne</span>
+        <strong>{{ bulletin.meilleureMoyenne }}/20</strong>
+      </div>
+
+      <div>
+        <span>Plus faible moyenne</span>
+        <strong>{{ bulletin.plusFaibleMoyenne }}/20</strong>
+      </div>
+
+      <div>
+        <span>Major de classe</span>
+        <strong>{{ getMajor() }}</strong>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="ranking-table">
+        <thead>
+        <tr>
+          <th class="center sticky-left">Rang</th>
+          <th>Matricule</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+
+          <th
+            *ngFor="let colonne of bulletin.colonnes"
+            class="center subject-col">
+            {{ colonne }}
+          </th>
+
+          <th class="center">Moyenne</th>
+          <th>Mention</th>
+          <th>Décision</th>
+          <th>Distinction</th>
+          <th class="center">Abs.</th>
+          <th class="center">Ret.</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let item of bulletin.classement">
+          <td class="center sticky-left">
+            <strong class="rank-badge">{{ item.rang }}</strong>
+          </td>
+
+          <td>{{ item.matricule }}</td>
+          <td>{{ item.nom }}</td>
+          <td>{{ item.prenom }}</td>
+
+          <td
+            *ngFor="let colonne of bulletin.colonnes"
+            class="center">
+            {{ note(item, colonne) }}
+          </td>
+
+          <td class="center">
+            <strong class="average-badge">{{ item.moyenneGenerale }}</strong>
+          </td>
+
+          <td>{{ item.mention }}</td>
+          <td>{{ item.decision }}</td>
+          <td>{{ item.distinctionAcademique || '-' }}</td>
+          <td class="center">{{ item.absences }}</td>
+          <td class="center">{{ item.retards }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer-summary">
+      <div>
+        <span>Premier</span>
+        <strong>{{ getMajor() }}</strong>
+      </div>
+
+      <div>
+        <span>Dernier</span>
+        <strong>{{ getDernier() }}</strong>
+      </div>
+
+      <div>
+        <span>Nombre d’élèves classés</span>
+        <strong>{{ bulletin.classement.length }}</strong>
+      </div>
+    </div>
+
+    <footer class="signature-row">
+      <div>
+        <span>Responsable pédagogique</span>
+      </div>
+
+      <div>
+        <span>Le Directeur / La Directrice</span>
+      </div>
+    </footer>
+  </section>
+</div>

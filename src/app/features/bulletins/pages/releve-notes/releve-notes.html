@@ -1,0 +1,180 @@
+<div class="page">
+  <div class="page-header no-print">
+    <div>
+      <span class="breadcrumb">Résultats / Relevé de notes</span>
+      <h2>Relevé de notes</h2>
+      <p>Consultez le détail des notes d’un élève par matière et par évaluation.</p>
+    </div>
+
+    <button class="btn-secondary" *ngIf="hasResult()" (click)="imprimer()">
+      <i class="bi bi-printer"></i>
+      Imprimer / PDF
+    </button>
+  </div>
+
+  <div class="card no-print">
+    <form [formGroup]="form" (ngSubmit)="generer()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Élève *</label>
+          <select formControlName="eleveId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let eleve of eleves" [ngValue]="eleve.id">
+              {{ eleve.matricule }} — {{ eleve.nom }} {{ eleve.prenom }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Année scolaire *</label>
+          <select formControlName="anneeScolaireId">
+            <option [ngValue]="null">Sélectionner</option>
+            <option *ngFor="let annee of annees" [ngValue]="annee.id">
+              {{ annee.libelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Période *</label>
+          <select formControlName="periode">
+            <option *ngFor="let periode of periodes" [value]="periode">
+              {{ periode }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" [disabled]="loading">
+          {{ loading ? 'Génération...' : 'Générer le relevé' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="errorMessage" class="error no-print">
+    {{ errorMessage }}
+  </div>
+
+  <section *ngIf="hasResult() && bulletin" class="releve-a4">
+    <header class="school-header">
+      <div>
+        <h1>SCOLARIS</h1>
+        <p>Système de gestion scolaire</p>
+      </div>
+
+      <div class="doc-title">
+        <h2>RELEVÉ DE NOTES</h2>
+        <span>{{ bulletin.periode }}</span>
+      </div>
+    </header>
+
+    <div class="meta-row">
+      <div>
+        <span>Année scolaire</span>
+        <strong>{{ bulletin.anneeScolaireLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Classe</span>
+        <strong>{{ bulletin.classeLibelle }}</strong>
+      </div>
+
+      <div>
+        <span>Matricule</span>
+        <strong>{{ bulletin.matricule }}</strong>
+      </div>
+    </div>
+
+    <div class="student-box">
+      <div>
+        <span>Nom et prénom</span>
+        <strong>{{ bulletin.nom }} {{ bulletin.prenom }}</strong>
+      </div>
+
+      <div>
+        <span>Moyenne générale</span>
+        <strong>{{ bulletin.moyenneGenerale }}/20</strong>
+      </div>
+
+      <div>
+        <span>Appréciation</span>
+        <strong>{{ bulletin.appreciation }}</strong>
+      </div>
+    </div>
+
+    <div class="matiere-section" *ngFor="let group of notesParMatiere">
+      <div class="matiere-header">
+        <div>
+          <h3>{{ group.matiereLibelle }}</h3>
+          <span>Coefficient : {{ group.coefficient }}</span>
+        </div>
+
+        <div>
+          <strong>{{ group.moyenne }}/20</strong>
+          <span>Total pondéré : {{ group.totalPondere }}</span>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+        <tr>
+          <th>Évaluation</th>
+          <th>Type</th>
+          <th>Barème</th>
+          <th>Coeff. éval.</th>
+          <th>Note</th>
+          <th>Appréciation</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let note of group.notes">
+          <td>{{ note.evaluationLibelle }}</td>
+          <td>{{ note.typeEvaluation }}</td>
+          <td>/ {{ note.bareme }}</td>
+          <td>{{ note.coefficientEvaluation }}</td>
+          <td>
+            <strong *ngIf="!note.absent">{{ note.valeur }} / {{ note.bareme }}</strong>
+            <strong *ngIf="note.absent" class="absent">ABSENT</strong>
+          </td>
+          <td>{{ note.appreciation || '-' }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-grid">
+      <div>
+        <span>Total points</span>
+        <strong>{{ bulletin.totalPoints }}</strong>
+      </div>
+
+      <div>
+        <span>Total coefficients</span>
+        <strong>{{ bulletin.totalCoefficients }}</strong>
+      </div>
+
+      <div class="average">
+        <span>Moyenne générale</span>
+        <strong>{{ bulletin.moyenneGenerale }}/20</strong>
+      </div>
+
+      <div>
+        <span>Appréciation</span>
+        <strong>{{ bulletin.appreciation }}</strong>
+      </div>
+    </div>
+
+    <footer class="signature-row">
+      <div>
+        <span>Visa du parent</span>
+      </div>
+
+      <div>
+        <span>Le Directeur / La Directrice</span>
+      </div>
+    </footer>
+  </section>
+</div>

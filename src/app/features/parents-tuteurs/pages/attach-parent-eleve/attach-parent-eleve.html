@@ -1,0 +1,99 @@
+<div class="page-header">
+  <div>
+    <span class="breadcrumb">Scolarité / Rattachement</span>
+    <h2>Rattacher un parent à un élève</h2>
+    <p>Associez un parent ou tuteur à un élève avec son lien de parenté.</p>
+  </div>
+
+  <button class="btn-secondary" (click)="cancel()">
+    <i class="bi bi-arrow-left"></i>
+    Retour
+  </button>
+</div>
+
+<div class="card">
+  <div *ngIf="loading" class="info">
+    Chargement...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="save()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Élève *</label>
+
+        <select formControlName="eleveId">
+          <option [ngValue]="null">Sélectionner un élève</option>
+
+          <option *ngFor="let eleve of eleves" [ngValue]="eleve.id">
+            {{ eleve.matricule }} — {{ eleve.nom }} {{ eleve.prenom }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('eleveId')">
+          L'élève est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Parent/Tuteur *</label>
+
+        <select formControlName="parentTuteurId">
+          <option [ngValue]="null">Sélectionner un parent/tuteur</option>
+
+          <option *ngFor="let parent of parents" [ngValue]="parent.id">
+            {{ parent.nom }} {{ parent.prenom }} — {{ parent.telephone || 'Aucun téléphone' }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('parentTuteurId')">
+          Le parent/tuteur est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Lien de parenté *</label>
+
+        <select formControlName="lienParente">
+          <option *ngFor="let lien of liens" [value]="lien">
+            {{ lien }}
+          </option>
+        </select>
+
+        <small *ngIf="isInvalid('lienParente')">
+          Le lien de parenté est obligatoire.
+        </small>
+      </div>
+    </div>
+
+    <div class="options-card">
+      <label>
+        <input type="checkbox" formControlName="contactPrincipal">
+        Contact principal
+      </label>
+
+      <label>
+        <input type="checkbox" formControlName="contactUrgence">
+        Contact d'urgence
+      </label>
+
+      <label>
+        <input type="checkbox" formControlName="autoriseRetrait">
+        Autorisé à récupérer l'élève
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" (click)="cancel()">
+        Annuler
+      </button>
+
+      <button type="submit" class="btn-primary" [disabled]="saving">
+        {{ saving ? 'Rattachement...' : 'Rattacher' }}
+      </button>
+    </div>
+  </form>
+</div>
